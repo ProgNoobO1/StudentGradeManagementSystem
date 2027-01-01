@@ -61,11 +61,25 @@
                 <div class="form-stack">
                     <label>
                         TEACHER USERNAME
-                        <input @bind="username" autocomplete="username" />
+                        <input @bind="username"
+                               autocomplete="username"
+                               placeholder="Enter teacher username" />
                     </label>
                     <label>
                         PASSWORD
-                        <input type="password" @bind="password" autocomplete="current-password" />
+                        <span class="password-field">
+                            <input type="@(passwordVisible ? "text" : "password")"
+                                   @bind="password"
+                                   autocomplete="current-password"
+                                   placeholder="Enter password" />
+                            <button type="button"
+                                    class="password-toggle"
+                                    aria-label="@(passwordVisible ? "Hide password" : "Show password")"
+                                    @onclick="() => passwordVisible = !passwordVisible">
+                                <MudIcon Icon="@(passwordVisible ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)"
+                                         Size="Size.Small" />
+                            </button>
+                        </span>
                     </label>
                     <small>Demo authentication runs locally; credentials are not sent over a network.</small>
                     <div class="form-actions">
@@ -122,7 +136,18 @@
                     </label>
                     <label>
                         NEW PASSWORD OR 4-DIGIT PIN
-                        <input @bind="newCredential" type="password" placeholder="Set new credential" />
+                        <span class="password-field">
+                            <input @bind="newCredential"
+                                   type="@(recoveryCredentialVisible ? "text" : "password")"
+                                   placeholder="Set new credential" />
+                            <button type="button"
+                                    class="password-toggle"
+                                    aria-label="@(recoveryCredentialVisible ? "Hide new credential" : "Show new credential")"
+                                    @onclick="() => recoveryCredentialVisible = !recoveryCredentialVisible">
+                                <MudIcon Icon="@(recoveryCredentialVisible ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)"
+                                         Size="Size.Small" />
+                            </button>
+                        </span>
                     </label>
                     <div class="form-actions recovery-actions">
                         <button class="primary-button" @onclick="RecoverAccount">Save New Key</button>
@@ -162,6 +187,8 @@
     private string message = string.Empty;
     private bool messageIsError;
     private bool isDark;
+    private bool passwordVisible;
+    private bool recoveryCredentialVisible;
     private readonly ElementReference[] pinInputs = new ElementReference[4];
     private string recoveryKey = "eureka";
     private string currentUsername = "Teacher";
