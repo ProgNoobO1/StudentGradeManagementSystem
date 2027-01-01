@@ -1,15 +1,20 @@
 <header class="dashboard-topbar">
     <div class="brand">
-        <span class="brand-mark">♙</span>
+        <MudIcon Icon="@Icons.Material.Filled.School" Class="brand-mark" Size="Size.Small" />
         <span>SGMS</span>
     </div>
     <span class="top-divider"></span>
     <span class="cohort-label">BSc Computing · 120 Students</span>
     <div class="dashboard-actions">
-        <span class="term-pill">Term: Sem 3</span>
-        <span class="connected-pill">SQLite: Connected</span>
-        <button class="outline-button" @onclick="ToggleTheme">☾ @(isDark ? "Light" : "Dark")</button>
-        <button class="outline-button" @onclick="OnLock">♙ Lock</button>
+        <MudHidden Breakpoint="Breakpoint.SmAndDown">
+            <span class="term-pill">Term: Sem 3</span>
+            <span class="connected-pill"><MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" /> SQLite: Connected</span>
+        </MudHidden>
+        <button class="outline-button" @onclick="ToggleTheme">
+            <MudIcon Icon="@(isDark ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)" Size="Size.Small" />
+            @(isDark ? "Light" : "Dark")
+        </button>
+        <button class="outline-button" @onclick="OnLock"><MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" /> Lock</button>
     </div>
 </header>
 
@@ -17,7 +22,7 @@
     @foreach (var item in navItems)
     {
         <button class="nav-item @(item.Name == "Dashboard" ? "active" : string.Empty)">
-            <span>@item.Icon</span> @item.Name
+            <MudIcon Icon="@item.Icon" Size="Size.Small" /> @item.Name
         </button>
     }
 </nav>
@@ -39,27 +44,27 @@
                 <option>CS-203 · Networking</option>
                 <option>CS-202 · Algorithms</option>
             </select>
-            <button class="primary-button compact-button">☷ Enter Marks</button>
+            <button class="primary-button compact-button"><MudIcon Icon="@Icons.Material.Filled.EditNote" Size="Size.Small" /> Enter Marks</button>
         </div>
 
         <div class="metric-grid">
             <MetricCard Title="CLASS AVERAGE"
                         Value="72.4%"
                         Note="Most common: B (+2.1%)"
-                        Icon="Σ" />
+                        Icon="@Icons.Material.Filled.Functions" />
             <MetricCard Title="HIGHEST / LOWEST"
                         Value="94% / 31%"
                         Note="Spread: 63 pts"
-                        Icon="↕" />
+                        Icon="@Icons.Material.Filled.SwapVert" />
             <MetricCard Title="PASS RATE"
                         Value="88.3%"
                         Note="106 Pass · 14 Fail"
-                        Icon="⚙"
+                        Icon="@Icons.Material.Filled.Settings"
                         Accent="blue" />
             <MetricCard Title="NEED SUPPORT"
                         Value="14"
                         Note="Below 45% threshold"
-                        Icon="⚠"
+                        Icon="@Icons.Material.Filled.Warning"
                         Accent="red" />
         </div>
 
@@ -136,7 +141,7 @@
 
     <aside class="highlights-panel">
         <p class="eyebrow">COHORT HIGHLIGHTS</p>
-        <h2>Performance Extremes <span class="chart-icon">♧</span></h2>
+        <h2>Performance Extremes <MudIcon Icon="@Icons.Material.Filled.Insights" Class="chart-icon" /></h2>
 
         <div class="highlight-group">
             <div class="group-heading">
@@ -186,12 +191,12 @@
 
     private readonly (string Name, string Icon)[] navItems =
     [
-        ("Dashboard", "▣"),
-        ("Students & Transcripts", "♧"),
-        ("Subjects & Weights", "▤"),
-        ("Marks Entry", "☷"),
-        ("Reports & PDF", "▣"),
-        ("Settings", "☷")
+        ("Dashboard", Icons.Material.Filled.Dashboard),
+        ("Students & Transcripts", Icons.Material.Filled.Groups),
+        ("Subjects & Weights", Icons.Material.Filled.MenuBook),
+        ("Marks Entry", Icons.Material.Filled.EditNote),
+        ("Reports & PDF", Icons.Material.Filled.Assessment),
+        ("Settings", Icons.Material.Filled.Tune)
     ];
 
     private readonly DashboardMockData mockData = new();

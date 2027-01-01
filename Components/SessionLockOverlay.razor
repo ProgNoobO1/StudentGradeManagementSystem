@@ -5,7 +5,7 @@
                 <p class="eyebrow">FEATURE 01B · SESSION LOCK</p>
                 <h1 id="lock-heading">Workspace Locked</h1>
             </div>
-            <span class="lock-icon">♙</span>
+            <span class="lock-icon"><MudIcon Icon="@Icons.Material.Filled.Lock" /></span>
         </header>
 
         <div class="active-session-row">
@@ -24,8 +24,8 @@
                        inputmode="numeric"
                        type="password"
                        value="@(pin.Length > pinIndex && char.IsDigit(pin[pinIndex]) ? "•" : string.Empty)"
-                       @oninput="eventArgs => SetPinDigit(pinIndex, eventArgs.Value?.ToString())"
-                       @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)" />
+                       @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)"
+                       @onkeydown:preventDefault="true" />
             }
         </div>
 
@@ -35,7 +35,7 @@
         }
 
         <button class="primary-button resume-button" @onclick="Resume">
-            ♙ &nbsp; Resume Session
+            <MudIcon Icon="@Icons.Material.Filled.LockOpen" Size="Size.Small" /> &nbsp; Resume Session
         </button>
         <button class="outline-button logout-button" @onclick="OnLogout">
             Logout to Sign-In
@@ -58,30 +58,39 @@
     private string errorMessage = string.Empty;
     private int inputGeneration;
 
-    private async Task SetPinDigit(int index, string? value)
+    private async Task HandlePinKeyDown(int index, KeyboardEventArgs eventArgs)
     {
         var digits = pin.PadRight(4).ToCharArray();
-        var enteredDigit = value?.FirstOrDefault(char.IsDigit) ?? ' ';
-        digits[index] = enteredDigit;
-        pin = new string(digits);
 
-        if (digits.All(char.IsDigit))
+        if (eventArgs.Key == "Backspace")
         {
-            await Resume();
+            if (char.IsDigit(digits[index]))
+            {
+                digits[index] = ' ';
+            }
+            else if (index > 0 && char.IsDigit(digits[index - 1]))
+            {
+                digits[index - 1] = ' ';
+                await pinInputs[index - 1].FocusAsync();
+            }
+
+            pin = new string(digits);
             return;
         }
 
-        if (enteredDigit != ' ' && index < pinInputs.Length - 1)
+        if (eventArgs.Key.Length == 1 && char.IsDigit(eventArgs.Key[0]))
         {
-            await pinInputs[index + 1].FocusAsync();
-        }
-    }
+            digits[index] = eventArgs.Key[0];
+            pin = new string(digits);
 
-    private async Task HandlePinKeyDown(int index, KeyboardEventArgs eventArgs)
-    {
-        if (eventArgs.Key == "Backspace" && index > 0 && pin.Length <= index)
-        {
-            await pinInputs[index - 1].FocusAsync();
+            if (digits.All(char.IsDigit))
+            {
+                await Resume();
+            }
+            else if (index < pinInputs.Length - 1)
+            {
+                await pinInputs[index + 1].FocusAsync();
+            }
         }
     }
 

@@ -1,5 +1,5 @@
 <article class="metric-card @AccentClass">
-    <div class="metric-title">@Title <span>@Icon</span></div>
+    <div class="metric-title">@Title <MudIcon Icon="@Icon" Size="Size.Small" /></div>
     <strong class="metric-value">@Value</strong>
     <small>@Note</small>
 </article>
@@ -8,7 +8,7 @@
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter, EditorRequired] public string Value { get; set; } = "";
     [Parameter, EditorRequired] public string Note { get; set; } = "";
-    [Parameter] public string Icon { get; set; } = "";
+    [Parameter] public string Icon { get; set; } = Icons.Material.Filled.Circle;
     [Parameter] public string Accent { get; set; } = "";
     private string AccentClass => string.IsNullOrEmpty(Accent) ? "" : $"metric-{Accent}";
 }

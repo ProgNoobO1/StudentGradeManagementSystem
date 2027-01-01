@@ -1,0 +1,468 @@
+/* AMOLED palette. Text and controls target WCAG AA contrast on black surfaces. */
+.dark-theme {
+    color-scheme: dark;
+    --ink: #f4f4f5;
+    --muted: #b4b4bd;
+    --line: #3f3f46;
+    --blue: #8b9fbd;
+    --blue-dark: #7186a5;
+    --soft: #151619;
+    --red: #f87171;
+    --green: #86efac;
+    color: var(--ink);
+    background: #0b0c0e;
+    filter: none;
+}
+
+.dark-theme html,
+.dark-theme body,
+.dark-theme #app,
+.dark-theme .app-shell {
+    color: var(--ink);
+    background: #0b0c0e;
+}
+
+.dark-theme .auth-topbar,
+.dark-theme .dashboard-topbar,
+.dark-theme .auth-intro,
+.dark-theme .highlights-panel,
+.dark-theme .chart-wrap,
+.dark-theme .security-question {
+    background: #111214;
+}
+
+.dark-theme .auth-card,
+.dark-theme .metric-card,
+.dark-theme .trend-card,
+.dark-theme .distribution-card,
+.dark-theme .subject-card,
+.dark-theme .roster-panel,
+.dark-theme .pending-card,
+.dark-theme .student-highlight,
+.dark-theme .student-row,
+.dark-theme .flow-box,
+.dark-theme .session-lock-card {
+    color: var(--ink);
+    background: #0e0f11;
+    border-color: var(--line);
+}
+
+.dark-theme .outline-button,
+.dark-theme .filter-pill,
+.dark-theme .filter-select,
+.dark-theme .form-stack input,
+.dark-theme .mark-row input,
+.dark-theme .pin-inputs input {
+    color: var(--ink);
+    background-color: #0e0f11;
+    border-color: #71717a;
+}
+
+.dark-theme .primary-button {
+    color: #fff;
+    background: #4b5e7b;
+    border-color: #8296b5;
+}
+
+.dark-theme .primary-button:hover {
+    background: #5a6d8a;
+}
+
+.dark-theme .nav-item {
+    color: var(--ink);
+    background: #0e0f11;
+    border-color: var(--line);
+}
+
+.dark-theme .nav-item.active {
+    color: #fff;
+    background: #4b5e7b;
+    border-color: #8296b5;
+}
+
+.dark-theme .term-pill,
+.dark-theme .connected-pill {
+    color: var(--ink);
+    background: #151619;
+    border-color: var(--line);
+}
+
+.dark-theme .connected-pill {
+    color: #bbf7d0;
+}
+
+.dark-theme .trend-badge {
+    color: #e2e8f0;
+    background: #252a31;
+}
+
+.dark-theme .progress-track {
+    background: #27272a;
+}
+
+.dark-theme .progress-track span,
+.dark-theme .grade-a,
+.dark-theme .grade-b {
+    background: #626d7d;
+    border-color: #7b8798;
+}
+
+.dark-theme .grade-c {
+    background: #27272a;
+    border-color: #71717a;
+}
+
+.dark-theme .grade-d {
+    color: #fed7aa;
+    background: #431407;
+    border-color: #c2410c;
+}
+
+.dark-theme .grade-f {
+    background: #450a0a;
+    border-color: #b91c1c;
+}
+
+.dark-theme .trend-chart line {
+    stroke: #3f3f46;
+}
+
+.dark-theme .trend-chart polyline,
+.dark-theme .trend-chart circle {
+    stroke: #94a3b8;
+    fill: #94a3b8;
+}
+
+.dark-theme .trend-chart text {
+    fill: #b4b4bd;
+}
+
+.dark-theme .trend-chart .current-label,
+.dark-theme .brand-mark {
+    color: #cbd5e1;
+    fill: #cbd5e1;
+}
+
+.dark-theme .lock-pin-inputs input {
+    background: #0e0f11;
+}
+
+.dark-theme .session-lock-backdrop {
+    background: rgb(0 0 0 / 78%);
+}
+
+/* MudBlazor icons and native form controls need explicit colors in hybrid views. */
+html.dark-theme body,
+html.dark-theme #app,
+html.dark-theme .app-shell {
+    color: #f4f4f5;
+    background-color: #0b0c0e;
+}
+
+html.dark-theme .mud-icon-root,
+html.dark-theme .mud-svg-icon,
+html.dark-theme .brand-mark,
+html.dark-theme .lock-icon,
+html.dark-theme .chart-icon,
+html.dark-theme button .mud-icon-root {
+    color: #a9bddb !important;
+}
+
+html.dark-theme .auth-form-area,
+html.dark-theme .auth-card {
+    background-color: #101113;
+}
+
+html.dark-theme .auth-tabs {
+    border-color: #41434a;
+}
+
+html.dark-theme .auth-tabs .tab {
+    color: #d4d4d8;
+    background-color: transparent;
+}
+
+html.dark-theme .auth-tabs .tab.selected {
+    color: #dce8f8;
+    background-color: #1a1e25;
+    border-bottom-color: #8b9fbd;
+}
+
+html.dark-theme .auth-form-area input,
+html.dark-theme .session-lock-card input,
+html.dark-theme .pin-inputs input,
+html.dark-theme .lock-pin-inputs input {
+    color: #f4f4f5 !important;
+    background-color: #0b0c0e !important;
+    border: 1px solid #777d88 !important;
+    box-shadow: none;
+}
+
+html.dark-theme .auth-form-area input:focus,
+html.dark-theme .session-lock-card input:focus,
+html.dark-theme .pin-inputs input:focus,
+html.dark-theme .lock-pin-inputs input:focus {
+    border: 2px solid #a9bddb !important;
+    outline: none;
+}
+
+html.dark-theme .session-lock-card {
+    color: #f4f4f5;
+    background-color: #101113;
+    border-color: #8193ad;
+}
+
+html.dark-theme .active-session-row {
+    color: #f4f4f5;
+    background-color: #17191d;
+    border-color: #555b65;
+}
+
+html.dark-theme .outline-button {
+    color: #e4e4e7;
+    background-color: #111214;
+    border-color: #737985;
+}
+
+html.dark-theme .primary-button {
+    color: #fff;
+    background-color: #4b5e7b;
+    border-color: #8b9fbd;
+}
+
+/* Final dark palette: #121212 base with elevation conveyed by surface tone. */
+html.dark-theme {
+    --ink: #f2f2f2;
+    --muted: #b8b8b8;
+    --line: #393939;
+    --soft: #1b1b1b;
+    --blue: #94a6c0;
+    --blue-dark: #7588a5;
+    color: var(--ink);
+    background-color: #121212;
+}
+
+html.dark-theme body,
+html.dark-theme #app,
+html.dark-theme .app-shell,
+html.dark-theme .auth-main,
+html.dark-theme .dashboard-layout {
+    color: #f2f2f2;
+    background-color: #121212;
+}
+
+html.dark-theme .auth-topbar,
+html.dark-theme .dashboard-topbar,
+html.dark-theme .auth-form-area,
+html.dark-theme .auth-card,
+html.dark-theme .session-lock-card {
+    color: #f2f2f2;
+    background-color: #181818;
+}
+
+html.dark-theme .auth-intro,
+html.dark-theme .highlights-panel,
+html.dark-theme .chart-wrap,
+html.dark-theme .security-question,
+html.dark-theme .active-session-row {
+    color: #f2f2f2;
+    background-color: #1d1d1d;
+}
+
+html.dark-theme .flow-box,
+html.dark-theme .metric-card,
+html.dark-theme .trend-card,
+html.dark-theme .distribution-card,
+html.dark-theme .subject-card,
+html.dark-theme .roster-panel,
+html.dark-theme .student-highlight,
+html.dark-theme .student-row,
+html.dark-theme .pending-card {
+    color: #f2f2f2;
+    background-color: #171717;
+    border-color: #393939;
+    box-shadow: none;
+}
+
+html.dark-theme .auth-topbar,
+html.dark-theme .dashboard-topbar,
+html.dark-theme .auth-intro,
+html.dark-theme .auth-form-area,
+html.dark-theme .auth-card,
+html.dark-theme .session-lock-card,
+html.dark-theme .flow-box,
+html.dark-theme .metric-card,
+html.dark-theme .trend-card,
+html.dark-theme .distribution-card,
+html.dark-theme .subject-card,
+html.dark-theme .roster-panel,
+html.dark-theme .highlights-panel,
+html.dark-theme .student-highlight,
+html.dark-theme .pending-card {
+    border-color: #393939;
+    box-shadow: none;
+}
+
+html.dark-theme .brand-mark,
+html.dark-theme .mud-icon-root,
+html.dark-theme .mud-svg-icon,
+html.dark-theme .lock-icon,
+html.dark-theme .chart-icon,
+html.dark-theme button .mud-icon-root {
+    color: #a9b8cf !important;
+}
+
+html.dark-theme .primary-button,
+html.dark-theme .nav-item.active {
+    color: #f7f7f7;
+    background-color: #4c5b72;
+    border-color: #8191aa;
+}
+
+html.dark-theme .primary-button:hover,
+html.dark-theme .nav-item.active:hover {
+    background-color: #586a84;
+}
+
+html.dark-theme .outline-button,
+html.dark-theme .filter-pill,
+html.dark-theme .filter-select,
+html.dark-theme .auth-form-area input,
+html.dark-theme .session-lock-card input,
+html.dark-theme .pin-inputs input,
+html.dark-theme .lock-pin-inputs input {
+    color: #f2f2f2 !important;
+    background-color: #121212 !important;
+    border-color: #777 !important;
+}
+
+html.dark-theme .auth-tabs .tab.selected {
+    color: #f2f2f2;
+    background-color: #242424;
+    border-bottom-color: #a9b8cf;
+}
+
+html.dark-theme .term-pill,
+html.dark-theme .connected-pill,
+html.dark-theme .trend-badge {
+    color: #e8e8e8;
+    background-color: #242424;
+    border-color: #424242;
+}
+
+html.dark-theme .session-lock-backdrop {
+    background: rgb(0 0 0 / 64%);
+    backdrop-filter: blur(3px);
+}
+
+html.dark-theme .session-lock-card {
+    background-color: #1d1d1d;
+    border-color: #69778b;
+}
+
+/* MudBlazor renders icons as SVGs; style both the SVG and its path explicitly. */
+html.dark-theme svg.mud-icon-root,
+html.dark-theme svg.mud-svg-icon,
+html.dark-theme .mud-icon-root svg,
+html.dark-theme .mud-svg-icon svg {
+    color: #d6e2f3 !important;
+    opacity: 1 !important;
+}
+
+html.dark-theme svg.mud-icon-root path,
+html.dark-theme svg.mud-svg-icon path,
+html.dark-theme .mud-icon-root path,
+html.dark-theme .mud-svg-icon path {
+    opacity: 1 !important;
+}
+
+html.dark-theme .main-nav .nav-item:not(.active) svg,
+html.dark-theme .dashboard-actions svg,
+html.dark-theme .brand svg,
+html.dark-theme .lock-icon svg {
+    color: #d6e2f3 !important;
+}
+
+/* Keep MudIcon and its label on separate, consistently spaced flex items. */
+.main-nav .nav-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    line-height: 1;
+}
+
+.main-nav .nav-item .mud-icon-root {
+    display: inline-flex;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.dashboard-actions .outline-button,
+.compact-button,
+.primary-button,
+.lock-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.dashboard-actions .mud-icon-root,
+.compact-button .mud-icon-root,
+.primary-button .mud-icon-root {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+html.dark-theme .primary-button,
+html.dark-theme .nav-item.active {
+    color: #fff;
+    background-color: #536b8d;
+    border-color: #91a6c4;
+}
+
+html.dark-theme .primary-button:hover,
+html.dark-theme .nav-item.active:hover {
+    background-color: #607a9f;
+}
+
+html.dark-theme .mud-icon-root,
+html.dark-theme .mud-svg-icon,
+html.dark-theme button .mud-icon-root {
+    color: #c6d7f0 !important;
+    fill: #c6d7f0 !important;
+}
+
+html.dark-theme .dashboard-topbar .mud-icon-root,
+html.dark-theme .main-nav .mud-icon-root,
+html.dark-theme .metric-title .mud-icon-root,
+html.dark-theme .lock-icon .mud-icon-root {
+    color: #c6d7f0 !important;
+    opacity: 1 !important;
+}
+
+/* Keep MudBlazor SVGs out of flex layout; flex belongs to their parent controls. */
+html.dark-theme .mud-icon-root,
+html.dark-theme svg.mud-icon-root {
+    display: inline-block !important;
+    flex: none !important;
+    overflow: visible;
+    background-color: transparent !important;
+}
+
+/* MudBlazor icon values provide their own SVG paths; only set their color. */
+html.dark-theme .mud-icon-root,
+html.dark-theme svg.mud-icon-root,
+html.dark-theme .mud-svg-icon {
+    color: #d6e2f3 !important;
+    filter: none !important;
+    background: transparent !important;
+}

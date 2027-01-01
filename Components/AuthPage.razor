@@ -1,12 +1,13 @@
 <header class="auth-topbar">
     <div class="brand">
-        <span class="brand-mark">♙</span>
+        <MudIcon Icon="@Icons.Material.Filled.School" Class="brand-mark" Size="Size.Small" />
         <span>SGMS</span>
     </div>
     <div class="top-actions">
         <span class="version">v2026.1 · Desktop</span>
         <button class="outline-button theme-button" @onclick="ToggleTheme">
-            ☾ <span>@(isDark ? "Light" : "Dark")</span>
+            <MudIcon Icon="@(isDark ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)" Size="Size.Small" />
+            <span>@(isDark ? "Light" : "Dark")</span>
         </button>
     </div>
 </header>
@@ -69,7 +70,7 @@
                     <small>Demo authentication runs locally; credentials are not sent over a network.</small>
                     <div class="form-actions">
                         <button class="primary-button" @onclick="SignIn">
-                            ♙ &nbsp; Unlock Workspace
+                            <MudIcon Icon="@Icons.Material.Filled.LockOpen" Size="Size.Small" /> &nbsp; Unlock Workspace
                         </button>
                         <button class="text-button" @onclick="() => SetTab(AuthTab.Recovery)">
                             Forgot PIN or Password?
@@ -94,14 +95,14 @@
                                    inputmode="numeric"
                                    type="password"
                                    value="@(pin.Length > pinIndex && char.IsDigit(pin[pinIndex]) ? "•" : string.Empty)"
-                                   @oninput="eventArgs => SetPinDigit(pinIndex, eventArgs.Value?.ToString())"
-                                   @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)" />
+                                   @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)"
+                                   @onkeydown:preventDefault="true" />
                         }
                     </div>
                     <small>Enter 4-digit numeric PIN · Auto-unlocks on 4th digit.</small>
                     <div class="form-actions">
                         <button class="primary-button" @onclick="SignIn">
-                            ♙ &nbsp; Unlock Workspace
+                            <MudIcon Icon="@Icons.Material.Filled.LockOpen" Size="Size.Small" /> &nbsp; Unlock Workspace
                         </button>
                         <button class="text-button" @onclick="() => SetTab(AuthTab.Recovery)">
                             Forgot PIN?
@@ -188,30 +189,39 @@
             $"document.documentElement.classList.toggle('dark-theme', {isDark.ToString().ToLowerInvariant()})");
     }
 
-    private async Task SetPinDigit(int index, string? value)
+    private async Task HandlePinKeyDown(int index, KeyboardEventArgs eventArgs)
     {
         var digits = pin.PadRight(4).ToCharArray();
-        var enteredDigit = value?.FirstOrDefault(char.IsDigit) ?? ' ';
-        digits[index] = enteredDigit;
-        pin = new string(digits);
 
-        if (digits.All(char.IsDigit))
+        if (eventArgs.Key == "Backspace")
         {
-            await SignIn();
+            if (char.IsDigit(digits[index]))
+            {
+                digits[index] = ' ';
+            }
+            else if (index > 0 && char.IsDigit(digits[index - 1]))
+            {
+                digits[index - 1] = ' ';
+                await pinInputs[index - 1].FocusAsync();
+            }
+
+            pin = new string(digits);
             return;
         }
 
-        if (enteredDigit != ' ' && index < pinInputs.Length - 1)
+        if (eventArgs.Key.Length == 1 && char.IsDigit(eventArgs.Key[0]))
         {
-            await pinInputs[index + 1].FocusAsync();
-        }
-    }
+            digits[index] = eventArgs.Key[0];
+            pin = new string(digits);
 
-    private async Task HandlePinKeyDown(int index, KeyboardEventArgs eventArgs)
-    {
-        if (eventArgs.Key == "Backspace" && index > 0 && pin.Length <= index)
-        {
-            await pinInputs[index - 1].FocusAsync();
+            if (digits.All(char.IsDigit))
+            {
+                await SignIn();
+            }
+            else if (index < pinInputs.Length - 1)
+            {
+                await pinInputs[index + 1].FocusAsync();
+            }
         }
     }
 
