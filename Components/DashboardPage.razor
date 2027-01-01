@@ -47,26 +47,34 @@
             <button class="primary-button compact-button"><MudIcon Icon="@Icons.Material.Filled.EditNote" Size="Size.Small" /> Enter Marks</button>
         </div>
 
-        <div class="metric-grid">
-            <MetricCard Title="CLASS AVERAGE"
-                        Value="72.4%"
-                        Note="Most common: B (+2.1%)"
-                        Icon="@Icons.Material.Filled.Functions" />
-            <MetricCard Title="HIGHEST / LOWEST"
-                        Value="94% / 31%"
-                        Note="Spread: 63 pts"
-                        Icon="@Icons.Material.Filled.SwapVert" />
-            <MetricCard Title="PASS RATE"
-                        Value="88.3%"
-                        Note="106 Pass · 14 Fail"
-                        Icon="@Icons.Material.Filled.Settings"
-                        Accent="blue" />
-            <MetricCard Title="NEED SUPPORT"
-                        Value="14"
-                        Note="Below 45% threshold"
-                        Icon="@Icons.Material.Filled.Warning"
-                        Accent="red" />
-        </div>
+        <MudGrid Class="metric-grid" Spacing="2">
+            <MudItem xs="12" sm="6" lg="3">
+                <MetricCard Title="CLASS AVERAGE"
+                            Value="72.4%"
+                            Note="Most common: B (+2.1%)"
+                            Icon="@Icons.Material.Filled.Functions" />
+            </MudItem>
+            <MudItem xs="12" sm="6" lg="3">
+                <MetricCard Title="HIGHEST / LOWEST"
+                            Value="94% / 31%"
+                            Note="Spread: 63 pts"
+                            Icon="@Icons.Material.Filled.SwapVert" />
+            </MudItem>
+            <MudItem xs="12" sm="6" lg="3">
+                <MetricCard Title="PASS RATE"
+                            Value="88.3%"
+                            Note="106 Pass · 14 Fail"
+                            Icon="@Icons.Material.Filled.Settings"
+                            Accent="blue" />
+            </MudItem>
+            <MudItem xs="12" sm="6" lg="3">
+                <MetricCard Title="NEED SUPPORT"
+                            Value="14"
+                            Note="Below 45% threshold"
+                            Icon="@Icons.Material.Filled.Warning"
+                            Accent="red" />
+            </MudItem>
+        </MudGrid>
 
         <section class="trend-card">
             <div class="panel-heading">
@@ -100,7 +108,8 @@
             </div>
         </section>
 
-        <div class="lower-grid">
+        <MudGrid Class="lower-grid" Spacing="2">
+            <MudItem xs="12" md="6">
             <section class="distribution-card">
                 <div class="panel-heading">
                     <h2>Grade Distribution</h2>
@@ -117,7 +126,9 @@
                     }
                 </div>
             </section>
+            </MudItem>
 
+            <MudItem xs="12" md="6">
             <section class="subject-card">
                 <div class="panel-heading">
                     <h2>Subject Performance Average</h2>
@@ -136,7 +147,8 @@
                     </div>
                 }
             </section>
-        </div>
+            </MudItem>
+        </MudGrid>
     </section>
 
     <aside class="highlights-panel">
