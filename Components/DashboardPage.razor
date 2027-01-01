@@ -9,7 +9,7 @@
         <span class="term-pill">Term: Sem 3</span>
         <span class="connected-pill">SQLite: Connected</span>
         <button class="outline-button" @onclick="ToggleTheme">☾ @(isDark ? "Light" : "Dark")</button>
-        <button class="outline-button">♙ Lock</button>
+        <button class="outline-button" @onclick="OnLock">♙ Lock</button>
     </div>
 </header>
 
@@ -102,7 +102,7 @@
                     <span class="mono">120 Students</span>
                 </div>
                 <div class="bar-chart">
-                    @foreach (var grade in gradeCounts)
+                    @foreach (var grade in mockData.GradeCounts)
                     {
                         <div class="bar-column">
                             <span class="bar-count">@grade.Count</span>
@@ -118,7 +118,7 @@
                     <h2>Subject Performance Average</h2>
                     <span class="mono accent-text">Weights</span>
                 </div>
-                @foreach (var subject in subjectStats)
+                @foreach (var subject in mockData.SubjectStatistics)
                 {
                     <div class="subject-stat">
                         <div>
@@ -143,7 +143,7 @@
                 <strong>Top Performers (≥ 85%)</strong>
                 <span class="green-text">Top 3 of 42</span>
             </div>
-            @foreach (var student in topStudents)
+            @foreach (var student in mockData.TopStudents)
             {
                 <StudentHighlight Student="student" />
             }
@@ -154,7 +154,7 @@
                 <strong>Academic Support (&lt; 45%)</strong>
                 <span class="red-text">14 total</span>
             </div>
-            @foreach (var student in supportStudents)
+            @foreach (var student in mockData.SupportStudents)
             {
                 <StudentHighlight Student="student" IsAtRisk="true" />
             }
@@ -194,36 +194,7 @@
         ("Settings", "☷")
     ];
 
-    private readonly StudentRecord[] topStudents =
-    [
-        new("STU-1019", "Priya Shrestha", "CS-201", 94, "A"),
-        new("STU-1001", "Aarav Thapa", "CS-201", 88, "A"),
-        new("STU-1027", "Nabin Adhikari", "CS-203", 86, "A-")
-    ];
-
-    private readonly StudentRecord[] supportStudents =
-    [
-        new("STU-1042", "Rohan Gurung", "CS-202", 31, "F"),
-        new("STU-1089", "Meera Lama", "CS-202", 38, "F"),
-        new("STU-1115", "Bikash Karki", "CS-203", 42, "D")
-    ];
-
-    private readonly (string Grade, int Count, string Style)[] gradeCounts =
-    [
-        ("A", 18, "grade-a"),
-        ("A-", 24, "grade-a"),
-        ("B", 38, "grade-b"),
-        ("C", 26, "grade-c"),
-        ("D", 8, "grade-d"),
-        ("F", 6, "grade-f")
-    ];
-
-    private readonly (string Name, int Average, int Passed)[] subjectStats =
-    [
-        ("CS-201 · Databases", 78, 114),
-        ("CS-203 · Networking", 71, 108),
-        ("CS-202 · Algorithms", 64, 96)
-    ];
+    private readonly DashboardMockData mockData = new();
 
     private async Task ToggleTheme()
     {

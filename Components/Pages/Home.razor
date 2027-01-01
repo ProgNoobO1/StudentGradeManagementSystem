@@ -3,7 +3,15 @@
 
 @if (isAuthenticated)
 {
-    <DashboardPage />
+    <div class="@(isLocked ? "locked-workspace" : string.Empty)">
+        <DashboardPage OnLock="LockWorkspace" />
+    </div>
+    @if (isLocked)
+    {
+        <SessionLockOverlay Pin="@lockPin"
+                            OnResume="ResumeWorkspace"
+                            OnLogout="Logout" />
+    }
 }
 else
 {
@@ -12,5 +20,20 @@ else
 
 @code {
     private bool isAuthenticated;
-    private void UnlockWorkspace() => isAuthenticated = true;
+    private bool isLocked;
+    private const string lockPin = "2468";
+
+    private void UnlockWorkspace(string pin)
+    {
+        isAuthenticated = true;
+    }
+
+    private void LockWorkspace() => isLocked = true;
+    private void ResumeWorkspace() => isLocked = false;
+
+    private void Logout()
+    {
+        isLocked = false;
+        isAuthenticated = false;
+    }
 }

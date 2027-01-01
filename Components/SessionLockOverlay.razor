@@ -1,0 +1,104 @@
+<div class="session-lock-backdrop" role="dialog" aria-modal="true" aria-labelledby="lock-heading">
+    <section class="session-lock-card">
+        <header class="lock-heading-row">
+            <div>
+                <p class="eyebrow">FEATURE 01B · SESSION LOCK</p>
+                <h1 id="lock-heading">Workspace Locked</h1>
+            </div>
+            <span class="lock-icon">♙</span>
+        </header>
+
+        <div class="active-session-row">
+            <span>Active Session: <strong>Teacher</strong></span>
+            <span class="preserved-label">Filters Preserved</span>
+        </div>
+
+        <label class="lock-pin-label">ENTER 4-DIGIT QUICK PIN TO RESUME</label>
+        <div @key="inputGeneration" class="pin-inputs lock-pin-inputs">
+            @for (var index = 0; index < 4; index++)
+            {
+                var pinIndex = index;
+                <input @ref="pinInputs[pinIndex]"
+                       aria-label="PIN digit @(pinIndex + 1)"
+                       maxlength="1"
+                       inputmode="numeric"
+                       type="password"
+                       value="@(pin.Length > pinIndex && char.IsDigit(pin[pinIndex]) ? "•" : string.Empty)"
+                       @oninput="eventArgs => SetPinDigit(pinIndex, eventArgs.Value?.ToString())"
+                       @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)" />
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(errorMessage))
+        {
+            <p class="feedback error lock-error">@errorMessage</p>
+        }
+
+        <button class="primary-button resume-button" @onclick="Resume">
+            ♙ &nbsp; Resume Session
+        </button>
+        <button class="outline-button logout-button" @onclick="OnLogout">
+            Logout to Sign-In
+        </button>
+    </section>
+</div>
+
+@code {
+    [Parameter]
+    public string Pin { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback OnResume { get; set; }
+
+    [Parameter]
+    public EventCallback OnLogout { get; set; }
+
+    private readonly ElementReference[] pinInputs = new ElementReference[4];
+    private string pin = new string(' ', 4);
+    private string errorMessage = string.Empty;
+    private int inputGeneration;
+
+    private async Task SetPinDigit(int index, string? value)
+    {
+        var digits = pin.PadRight(4).ToCharArray();
+        var enteredDigit = value?.FirstOrDefault(char.IsDigit) ?? ' ';
+        digits[index] = enteredDigit;
+        pin = new string(digits);
+
+        if (digits.All(char.IsDigit))
+        {
+            await Resume();
+            return;
+        }
+
+        if (enteredDigit != ' ' && index < pinInputs.Length - 1)
+        {
+            await pinInputs[index + 1].FocusAsync();
+        }
+    }
+
+    private async Task HandlePinKeyDown(int index, KeyboardEventArgs eventArgs)
+    {
+        if (eventArgs.Key == "Backspace" && index > 0 && pin.Length <= index)
+        {
+            await pinInputs[index - 1].FocusAsync();
+        }
+    }
+
+    private async Task Resume()
+    {
+        var submittedPin = pin;
+        var expectedPin = new string((Pin ?? string.Empty).Where(char.IsDigit).ToArray());
+
+        if (submittedPin.Length == 4 && submittedPin == expectedPin)
+        {
+            errorMessage = string.Empty;
+            await OnResume.InvokeAsync();
+            return;
+        }
+
+        errorMessage = "Incorrect PIN. Try again.";
+        pin = new string(' ', 4);
+        inputGeneration++;
+    }
+}

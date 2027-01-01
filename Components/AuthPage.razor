@@ -93,7 +93,7 @@
                                    maxlength="1"
                                    inputmode="numeric"
                                    type="password"
-                                   value="@(pin.Length > pinIndex ? "•" : "")"
+                                   value="@(pin.Length > pinIndex && char.IsDigit(pin[pinIndex]) ? "•" : string.Empty)"
                                    @oninput="eventArgs => SetPinDigit(pinIndex, eventArgs.Value?.ToString())"
                                    @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)" />
                         }
@@ -147,7 +147,7 @@
 
 @code {
     [Parameter]
-    public EventCallback OnAuthenticated { get; set; }
+    public EventCallback<string> OnAuthenticated { get; set; }
 
     [Inject]
     private IJSRuntime JS { get; set; } = default!;
@@ -155,7 +155,7 @@
     private AuthTab activeTab;
     private string username = string.Empty;
     private string password = string.Empty;
-    private string pin = string.Empty;
+    private string pin = new string(' ', 4);
     private string recoveryAnswer = string.Empty;
     private string newCredential = string.Empty;
     private string message = string.Empty;
@@ -191,16 +191,17 @@
     private async Task SetPinDigit(int index, string? value)
     {
         var digits = pin.PadRight(4).ToCharArray();
-        digits[index] = value?.FirstOrDefault(char.IsDigit) ?? ' ';
-        pin = new string(digits).TrimEnd();
+        var enteredDigit = value?.FirstOrDefault(char.IsDigit) ?? ' ';
+        digits[index] = enteredDigit;
+        pin = new string(digits);
 
-        if (pin.Length == 4)
+        if (digits.All(char.IsDigit))
         {
             await SignIn();
             return;
         }
 
-        if (digits[index] != ' ' && index < pinInputs.Length - 1)
+        if (enteredDigit != ' ' && index < pinInputs.Length - 1)
         {
             await pinInputs[index + 1].FocusAsync();
         }
@@ -224,7 +225,7 @@
 
         if (isValidPassword || isValidPin)
         {
-            await OnAuthenticated.InvokeAsync();
+            await OnAuthenticated.InvokeAsync(currentPin);
             return;
         }
 
