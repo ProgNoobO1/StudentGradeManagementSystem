@@ -1,0 +1,269 @@
+<header class="auth-topbar">
+    <div class="brand">
+        <span class="brand-mark">♙</span>
+        <span>SGMS</span>
+    </div>
+    <div class="top-actions">
+        <span class="version">v2026.1 · Desktop</span>
+        <button class="outline-button theme-button" @onclick="ToggleTheme">
+            ☾ <span>@(isDark ? "Light" : "Dark")</span>
+        </button>
+    </div>
+</header>
+
+<main class="auth-main">
+    <section class="auth-card">
+        <aside class="auth-intro">
+            <p class="eyebrow">FEATURE 01 · @FeatureLabel</p>
+            <h1>Student Grade<br />Management</h1>
+            <p class="intro-copy">
+                Unlock the local grading workspace using your teacher password or
+                4-digit quick PIN. Session locking blurs active rosters without
+                clearing unsaved filter states.
+            </p>
+
+            <div class="flow-box">
+                <p class="eyebrow">AUTH FLOW STATES</p>
+                <div>
+                    <span>1A · Primary Sign-In</span>
+                    <code>Password / PIN</code>
+                </div>
+                <div>
+                    <span>1B · Session Lock Overlay</span>
+                    <code>Preserves Filters</code>
+                </div>
+                <div>
+                    <span>1C · Offline Recovery</span>
+                    <code class="active-state">@(activeTab == AuthTab.Recovery ? "Active State" : "Security Key")</code>
+                </div>
+            </div>
+        </aside>
+
+        <section class="auth-form-area">
+            <div class="auth-tabs" role="tablist">
+                <button class="tab @(activeTab == AuthTab.Password ? "selected" : "")"
+                        @onclick="() => SetTab(AuthTab.Password)">
+                    Password Sign-In
+                </button>
+                <button class="tab @(activeTab == AuthTab.Pin ? "selected" : "")"
+                        @onclick="() => SetTab(AuthTab.Pin)">
+                    Quick 4-Digit PIN
+                </button>
+                <button class="tab @(activeTab == AuthTab.Recovery ? "selected" : "")"
+                        @onclick="() => SetTab(AuthTab.Recovery)">
+                    Offline Recovery
+                </button>
+            </div>
+
+            @if (activeTab == AuthTab.Password)
+            {
+                <div class="form-stack">
+                    <label>
+                        TEACHER USERNAME
+                        <input @bind="username" autocomplete="username" />
+                    </label>
+                    <label>
+                        PASSWORD
+                        <input type="password" @bind="password" autocomplete="current-password" />
+                    </label>
+                    <small>Demo authentication runs locally; credentials are not sent over a network.</small>
+                    <div class="form-actions">
+                        <button class="primary-button" @onclick="SignIn">
+                            ♙ &nbsp; Unlock Workspace
+                        </button>
+                        <button class="text-button" @onclick="() => SetTab(AuthTab.Recovery)">
+                            Forgot PIN or Password?
+                        </button>
+                    </div>
+                </div>
+            }
+            else if (activeTab == AuthTab.Pin)
+            {
+                <div class="form-stack pin-stack">
+                    <p class="form-description">
+                        Enter your 4-digit PIN to resume a locked session or sign in
+                        rapidly between classes.
+                    </p>
+                    <div class="pin-inputs">
+                        @for (var index = 0; index < 4; index++)
+                        {
+                            var pinIndex = index;
+                            <input @ref="pinInputs[pinIndex]"
+                                   aria-label="PIN digit @(pinIndex + 1)"
+                                   maxlength="1"
+                                   inputmode="numeric"
+                                   type="password"
+                                   value="@(pin.Length > pinIndex ? "•" : "")"
+                                   @oninput="eventArgs => SetPinDigit(pinIndex, eventArgs.Value?.ToString())"
+                                   @onkeydown="eventArgs => HandlePinKeyDown(pinIndex, eventArgs)" />
+                        }
+                    </div>
+                    <small>Enter 4-digit numeric PIN · Auto-unlocks on 4th digit.</small>
+                    <div class="form-actions">
+                        <button class="primary-button" @onclick="SignIn">
+                            ♙ &nbsp; Unlock Workspace
+                        </button>
+                        <button class="text-button" @onclick="() => SetTab(AuthTab.Recovery)">
+                            Forgot PIN?
+                        </button>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="form-stack recovery-stack">
+                    <div class="security-question">
+                        Security Question: What is your recovery answer?
+                    </div>
+                    <label>
+                        RECOVERY ANSWER
+                        <input @bind="recoveryAnswer" placeholder="Enter recovery answer" />
+                    </label>
+                    <label>
+                        NEW PASSWORD OR 4-DIGIT PIN
+                        <input @bind="newCredential" type="password" placeholder="Set new credential" />
+                    </label>
+                    <div class="form-actions recovery-actions">
+                        <button class="primary-button" @onclick="RecoverAccount">Save New Key</button>
+                        <button class="outline-button" @onclick="() => SetTab(AuthTab.Password)">
+                            Back to Sign-In
+                        </button>
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(message))
+            {
+                <p class="feedback @(messageIsError ? "error" : "success")">@message</p>
+            }
+
+            <footer class="auth-footer">
+                <span>Credentials are demo-only and stored in memory for this session.</span>
+                <code>0 network calls</code>
+            </footer>
+        </section>
+    </section>
+</main>
+
+@code {
+    [Parameter]
+    public EventCallback OnAuthenticated { get; set; }
+
+    [Inject]
+    private IJSRuntime JS { get; set; } = default!;
+
+    private AuthTab activeTab;
+    private string username = string.Empty;
+    private string password = string.Empty;
+    private string pin = string.Empty;
+    private string recoveryAnswer = string.Empty;
+    private string newCredential = string.Empty;
+    private string message = string.Empty;
+    private bool messageIsError;
+    private bool isDark;
+    private readonly ElementReference[] pinInputs = new ElementReference[4];
+    private string recoveryKey = "eureka";
+    private string currentUsername = "Teacher";
+    private string currentPassword = "Teacher123";
+    private string currentPin = "1234";
+
+    private string FeatureLabel => activeTab switch
+    {
+        AuthTab.Pin => "QUICK PIN GATE",
+        AuthTab.Recovery => "01C · OFFLINE RECOVERY",
+        _ => "SECURITY GATE"
+    };
+
+    private void SetTab(AuthTab tab)
+    {
+        activeTab = tab;
+        message = string.Empty;
+    }
+
+    private async Task ToggleTheme()
+    {
+        isDark = !isDark;
+        await JS.InvokeVoidAsync(
+            "eval",
+            $"document.documentElement.classList.toggle('dark-theme', {isDark.ToString().ToLowerInvariant()})");
+    }
+
+    private async Task SetPinDigit(int index, string? value)
+    {
+        var digits = pin.PadRight(4).ToCharArray();
+        digits[index] = value?.FirstOrDefault(char.IsDigit) ?? ' ';
+        pin = new string(digits).TrimEnd();
+
+        if (pin.Length == 4)
+        {
+            await SignIn();
+            return;
+        }
+
+        if (digits[index] != ' ' && index < pinInputs.Length - 1)
+        {
+            await pinInputs[index + 1].FocusAsync();
+        }
+    }
+
+    private async Task HandlePinKeyDown(int index, KeyboardEventArgs eventArgs)
+    {
+        if (eventArgs.Key == "Backspace" && index > 0 && pin.Length <= index)
+        {
+            await pinInputs[index - 1].FocusAsync();
+        }
+    }
+
+    private async Task SignIn()
+    {
+        var enteredCredential = activeTab == AuthTab.Pin ? pin : password;
+        var isValidPassword = activeTab == AuthTab.Password
+            && username.Equals(currentUsername, StringComparison.OrdinalIgnoreCase)
+            && password == currentPassword;
+        var isValidPin = activeTab == AuthTab.Pin && pin == currentPin;
+
+        if (isValidPassword || isValidPin)
+        {
+            await OnAuthenticated.InvokeAsync();
+            return;
+        }
+
+        message = activeTab == AuthTab.Pin
+            ? "Invalid PIN. Check the PIN you set with offline recovery."
+            : "Invalid username or password.";
+        messageIsError = true;
+    }
+
+    private void RecoverAccount()
+    {
+        var isRecoveryKeyValid = recoveryAnswer.Equals(recoveryKey, StringComparison.OrdinalIgnoreCase);
+        var isPasswordCredential = newCredential.Length >= 8;
+        var isPinCredential = newCredential.Length == 4 && newCredential.All(char.IsDigit);
+
+        if (isRecoveryKeyValid && (isPasswordCredential || isPinCredential))
+        {
+            if (isPinCredential)
+            {
+                currentPin = newCredential;
+            }
+            else
+            {
+                currentPassword = newCredential;
+            }
+
+            message = "Credential updated for this session. You can sign in with the new key.";
+            messageIsError = false;
+            return;
+        }
+
+        message = "Enter the recovery answer shown above and a 4-digit PIN or a password with at least 8 characters.";
+        messageIsError = true;
+    }
+
+    private enum AuthTab
+    {
+        Password,
+        Pin,
+        Recovery
+    }
+}

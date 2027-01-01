@@ -1,5 +1,16 @@
-﻿@page "/"
+@page "/"
+<PageTitle>Student Grade Management System</PageTitle>
 
-<h1>Hello, world!</h1>
+@if (isAuthenticated)
+{
+    <DashboardPage />
+}
+else
+{
+    <AuthPage OnAuthenticated="UnlockWorkspace" />
+}
 
-Welcome to your new app.
+@code {
+    private bool isAuthenticated;
+    private void UnlockWorkspace() => isAuthenticated = true;
+}

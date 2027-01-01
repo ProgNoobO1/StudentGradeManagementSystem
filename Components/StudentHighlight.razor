@@ -1,0 +1,10 @@
+<button class="student-highlight @(IsAtRisk ? "at-risk" : "")" @onclick="() => OnSelect.InvokeAsync(Student.Name)">
+    <span><strong>@Student.Name</strong><small>@Student.Id · @Student.Subject: @Student.Score%</small></span>
+    <span class="score-grade">@Student.Score% · @Student.Grade</span>
+</button>
+
+@code {
+    [Parameter, EditorRequired] public StudentRecord Student { get; set; } = default!;
+    [Parameter] public bool IsAtRisk { get; set; }
+    [Parameter] public EventCallback<string> OnSelect { get; set; }
+}

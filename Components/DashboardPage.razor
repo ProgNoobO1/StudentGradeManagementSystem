@@ -1,0 +1,235 @@
+<header class="dashboard-topbar">
+    <div class="brand">
+        <span class="brand-mark">♙</span>
+        <span>SGMS</span>
+    </div>
+    <span class="top-divider"></span>
+    <span class="cohort-label">BSc Computing · 120 Students</span>
+    <div class="dashboard-actions">
+        <span class="term-pill">Term: Sem 3</span>
+        <span class="connected-pill">SQLite: Connected</span>
+        <button class="outline-button" @onclick="ToggleTheme">☾ @(isDark ? "Light" : "Dark")</button>
+        <button class="outline-button">♙ Lock</button>
+    </div>
+</header>
+
+<nav class="main-nav" aria-label="Main navigation">
+    @foreach (var item in navItems)
+    {
+        <button class="nav-item @(item.Name == "Dashboard" ? "active" : string.Empty)">
+            <span>@item.Icon</span> @item.Name
+        </button>
+    }
+</nav>
+
+<main class="dashboard-layout">
+    <section class="dashboard-main">
+        <div class="dashboard-heading">
+            <div>
+                <h1>Academic Performance Overview</h1>
+                <p>Cohort summary across 120 students, 3 core subjects, and 4 semesters.</p>
+            </div>
+        </div>
+
+        <div class="filter-row">
+            <button class="filter-pill">Sem 3 (Current)</button>
+            <select class="filter-select" aria-label="Subject filter">
+                <option>All Subjects (3)</option>
+                <option>CS-201 · Databases</option>
+                <option>CS-203 · Networking</option>
+                <option>CS-202 · Algorithms</option>
+            </select>
+            <button class="primary-button compact-button">☷ Enter Marks</button>
+        </div>
+
+        <div class="metric-grid">
+            <MetricCard Title="CLASS AVERAGE"
+                        Value="72.4%"
+                        Note="Most common: B (+2.1%)"
+                        Icon="Σ" />
+            <MetricCard Title="HIGHEST / LOWEST"
+                        Value="94% / 31%"
+                        Note="Spread: 63 pts"
+                        Icon="↕" />
+            <MetricCard Title="PASS RATE"
+                        Value="88.3%"
+                        Note="106 Pass · 14 Fail"
+                        Icon="⚙"
+                        Accent="blue" />
+            <MetricCard Title="NEED SUPPORT"
+                        Value="14"
+                        Note="Below 45% threshold"
+                        Icon="⚠"
+                        Accent="red" />
+        </div>
+
+        <section class="trend-card">
+            <div class="panel-heading">
+                <div>
+                    <h2>Multi-Semester Student Performance Trend</h2>
+                    <p>Cohort mean progression (*S4 indicates current in-progress term)</p>
+                </div>
+                <span class="trend-badge">+9.0% S1 → S4*</span>
+            </div>
+            <div class="chart-wrap">
+                <svg class="trend-chart"
+                     viewBox="0 0 700 170"
+                     role="img"
+                     aria-label="Cohort average rises from 66 percent to 75 percent">
+                    <line x1="70" y1="30" x2="660" y2="30" />
+                    <line x1="70" y1="85" x2="660" y2="85" />
+                    <line x1="70" y1="140" x2="660" y2="140" />
+                    <text x="16" y="35">80%</text>
+                    <text x="16" y="90">70%</text>
+                    <text x="16" y="145">60%</text>
+                    <polyline points="125,112 280,85 435,70 590,47" />
+                    <circle cx="125" cy="112" r="5" />
+                    <circle cx="280" cy="85" r="5" />
+                    <circle cx="435" cy="70" r="5" />
+                    <circle cx="590" cy="47" r="5" />
+                    <text class="axis-label" x="98" y="161">S1 (66%)</text>
+                    <text class="axis-label" x="253" y="161">S2 (70%)</text>
+                    <text class="axis-label" x="408" y="161">S3 (72%)</text>
+                    <text class="axis-label current-label" x="556" y="161">S4* (75%)</text>
+                </svg>
+            </div>
+        </section>
+
+        <div class="lower-grid">
+            <section class="distribution-card">
+                <div class="panel-heading">
+                    <h2>Grade Distribution</h2>
+                    <span class="mono">120 Students</span>
+                </div>
+                <div class="bar-chart">
+                    @foreach (var grade in gradeCounts)
+                    {
+                        <div class="bar-column">
+                            <span class="bar-count">@grade.Count</span>
+                            <div class="grade-bar @grade.Style" style="height: @(grade.Count * 2.55)px"></div>
+                            <span>@grade.Grade</span>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <section class="subject-card">
+                <div class="panel-heading">
+                    <h2>Subject Performance Average</h2>
+                    <span class="mono accent-text">Weights</span>
+                </div>
+                @foreach (var subject in subjectStats)
+                {
+                    <div class="subject-stat">
+                        <div>
+                            <span>@subject.Name</span>
+                            <span>@subject.Average% · @subject.Passed/120 Pass</span>
+                        </div>
+                        <div class="progress-track">
+                            <span style="width: @(subject.Average)%"></span>
+                        </div>
+                    </div>
+                }
+            </section>
+        </div>
+    </section>
+
+    <aside class="highlights-panel">
+        <p class="eyebrow">COHORT HIGHLIGHTS</p>
+        <h2>Performance Extremes <span class="chart-icon">♧</span></h2>
+
+        <div class="highlight-group">
+            <div class="group-heading">
+                <strong>Top Performers (≥ 85%)</strong>
+                <span class="green-text">Top 3 of 42</span>
+            </div>
+            @foreach (var student in topStudents)
+            {
+                <StudentHighlight Student="student" />
+            }
+        </div>
+
+        <div class="highlight-group support-group">
+            <div class="group-heading">
+                <strong>Academic Support (&lt; 45%)</strong>
+                <span class="red-text">14 total</span>
+            </div>
+            @foreach (var student in supportStudents)
+            {
+                <StudentHighlight Student="student" IsAtRisk="true" />
+            }
+        </div>
+
+        <div class="pending-card">
+            <div>
+                <strong>CS-203 · Networking</strong>
+                <span>8 Practical Exam marks pending</span>
+            </div>
+            <button class="outline-button">Resume</button>
+        </div>
+
+        <div class="highlight-footer">
+            <span>Click any student to open transcript</span>
+            <button class="primary-button">View All 14</button>
+        </div>
+    </aside>
+</main>
+
+@code {
+    [Parameter]
+    public EventCallback OnLock { get; set; }
+
+    [Inject]
+    private IJSRuntime JS { get; set; } = default!;
+
+    private bool isDark;
+
+    private readonly (string Name, string Icon)[] navItems =
+    [
+        ("Dashboard", "▣"),
+        ("Students & Transcripts", "♧"),
+        ("Subjects & Weights", "▤"),
+        ("Marks Entry", "☷"),
+        ("Reports & PDF", "▣"),
+        ("Settings", "☷")
+    ];
+
+    private readonly StudentRecord[] topStudents =
+    [
+        new("STU-1019", "Priya Shrestha", "CS-201", 94, "A"),
+        new("STU-1001", "Aarav Thapa", "CS-201", 88, "A"),
+        new("STU-1027", "Nabin Adhikari", "CS-203", 86, "A-")
+    ];
+
+    private readonly StudentRecord[] supportStudents =
+    [
+        new("STU-1042", "Rohan Gurung", "CS-202", 31, "F"),
+        new("STU-1089", "Meera Lama", "CS-202", 38, "F"),
+        new("STU-1115", "Bikash Karki", "CS-203", 42, "D")
+    ];
+
+    private readonly (string Grade, int Count, string Style)[] gradeCounts =
+    [
+        ("A", 18, "grade-a"),
+        ("A-", 24, "grade-a"),
+        ("B", 38, "grade-b"),
+        ("C", 26, "grade-c"),
+        ("D", 8, "grade-d"),
+        ("F", 6, "grade-f")
+    ];
+
+    private readonly (string Name, int Average, int Passed)[] subjectStats =
+    [
+        ("CS-201 · Databases", 78, 114),
+        ("CS-203 · Networking", 71, 108),
+        ("CS-202 · Algorithms", 64, 96)
+    ];
+
+    private async Task ToggleTheme()
+    {
+        isDark = !isDark;
+        await JS.InvokeVoidAsync(
+            "eval",
+            $"document.documentElement.classList.toggle('dark-theme', {isDark.ToString().ToLowerInvariant()})");
+    }
+}
