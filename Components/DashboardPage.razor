@@ -50,26 +50,26 @@
         <MudGrid Class="metric-grid" Spacing="2">
             <MudItem xs="12" sm="6" lg="3">
                 <MetricCard Title="CLASS AVERAGE"
-                            Value="72.4%"
-                            Note="Most common: B (+2.1%)"
+                            Value="@($"{mockData.Summary.ClassAverage}%")"
+                            Note="@($"Most common: {mockData.Summary.MostCommonGrade}")"
                             Icon="@Icons.Material.Filled.Functions" />
             </MudItem>
             <MudItem xs="12" sm="6" lg="3">
                 <MetricCard Title="HIGHEST / LOWEST"
-                            Value="94% / 31%"
-                            Note="Spread: 63 pts"
+                            Value="@($"{mockData.Summary.HighestScore}% / {mockData.Summary.LowestScore}%")"
+                            Note="@($"Spread: {mockData.Summary.HighestScore - mockData.Summary.LowestScore} pts")"
                             Icon="@Icons.Material.Filled.SwapVert" />
             </MudItem>
             <MudItem xs="12" sm="6" lg="3">
                 <MetricCard Title="PASS RATE"
-                            Value="88.3%"
-                            Note="106 Pass · 14 Fail"
+                            Value="@($"{mockData.Summary.PassRate}%")"
+                            Note="@($"{mockData.Summary.PassCount} Pass · {mockData.Summary.FailCount} Fail")"
                             Icon="@Icons.Material.Filled.Settings"
                             Accent="blue" />
             </MudItem>
             <MudItem xs="12" sm="6" lg="3">
                 <MetricCard Title="NEED SUPPORT"
-                            Value="14"
+                            Value="@mockData.Summary.StudentsNeedingSupport.ToString()"
                             Note="Below 45% threshold"
                             Icon="@Icons.Material.Filled.Warning"
                             Accent="red" />
@@ -82,7 +82,7 @@
                     <h2>Multi-Semester Student Performance Trend</h2>
                     <p>Cohort mean progression (*S4 indicates current in-progress term)</p>
                 </div>
-                <span class="trend-badge">+9.0% S1 → S4*</span>
+                <span class="trend-badge">@($"+{mockData.SemesterTrend[^1].Average - mockData.SemesterTrend[0].Average}% S1 → S4*")</span>
             </div>
             <div class="chart-wrap">
                 <svg class="trend-chart"
@@ -95,15 +95,16 @@
                     <text x="16" y="35">80%</text>
                     <text x="16" y="90">70%</text>
                     <text x="16" y="145">60%</text>
-                    <polyline points="125,112 280,85 435,70 590,47" />
-                    <circle cx="125" cy="112" r="5" />
-                    <circle cx="280" cy="85" r="5" />
-                    <circle cx="435" cy="70" r="5" />
-                    <circle cx="590" cy="47" r="5" />
-                    <text class="axis-label" x="98" y="161">S1 (66%)</text>
-                    <text class="axis-label" x="253" y="161">S2 (70%)</text>
-                    <text class="axis-label" x="408" y="161">S3 (72%)</text>
-                    <text class="axis-label current-label" x="556" y="161">S4* (75%)</text>
+                    <polyline points="@TrendPoints" />
+                    @for (var index = 0; index < mockData.SemesterTrend.Count; index++)
+                    {
+                        var point = GetTrendPoint(index);
+                        <circle cx="@point.X" cy="@point.Y" r="5" />
+                    }
+                    <text class="axis-label" x="@GetTrendPoint(0).LabelX" y="161">@mockData.SemesterTrend[0].Semester (@mockData.SemesterTrend[0].Average%)</text>
+                    <text class="axis-label" x="@GetTrendPoint(1).LabelX" y="161">@mockData.SemesterTrend[1].Semester (@mockData.SemesterTrend[1].Average%)</text>
+                    <text class="axis-label" x="@GetTrendPoint(2).LabelX" y="161">@mockData.SemesterTrend[2].Semester (@mockData.SemesterTrend[2].Average%)</text>
+                    <text class="axis-label current-label" x="@GetTrendPoint(3).LabelX" y="161">@mockData.SemesterTrend[3].Semester (@mockData.SemesterTrend[3].Average%)</text>
                 </svg>
             </div>
         </section>
@@ -205,6 +206,7 @@
     [
         ("Dashboard", Icons.Material.Filled.Dashboard),
         ("Students & Transcripts", Icons.Material.Filled.Groups),
+        ("Programmes", Icons.Material.Filled.AccountTree),
         ("Subjects & Weights", Icons.Material.Filled.MenuBook),
         ("Marks Entry", Icons.Material.Filled.EditNote),
         ("Reports & PDF", Icons.Material.Filled.Assessment),
@@ -212,6 +214,17 @@
     ];
 
     private readonly DashboardMockData mockData = new();
+
+    private string TrendPoints => string.Join(" ", mockData.SemesterTrend
+        .Select((item, index) => $"{GetTrendPoint(index).X},{GetTrendPoint(index).Y}"));
+
+    private (int X, int Y, int LabelX) GetTrendPoint(int index)
+    {
+        var item = mockData.SemesterTrend[index];
+        var x = 125 + index * 155;
+        var y = 140 - (int)Math.Round((item.Average - 60) * 5.5);
+        return (x, Math.Clamp(y, 25, 140), x - 27);
+    }
 
     private async Task ToggleTheme()
     {
